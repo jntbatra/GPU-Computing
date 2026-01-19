@@ -1,11 +1,14 @@
 #include <stdio.h>
 #include <omp.h>
 
-int main()
-{
-#pragma omp parallel
+int main() {
+    char *family[] = {"Father", "Mother", "Brother", "Sister"};
+
+    #pragma omp parallel num_threads(4)
     {
-        printf("Hello from thread %d\n", omp_get_thread_num());
+        int tid = omp_get_thread_num();
+        printf("Family Member: %s | Thread ID: %d\n", family[tid], tid);
     }
+
     return 0;
 }
